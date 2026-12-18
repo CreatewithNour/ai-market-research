@@ -9,6 +9,41 @@ from openpyxl import load_workbook
 from .models import Record
 
 
+def unique_object(pairs):
+    row = dict(pairs)
+    if len(row) != len(pairs):
+        raise ValueError("Duplicate JSON field")
+    return row
+
+
+def mapped_record(row, defaults, mapping):
+    if len(set(mapping.values())) != len(mapping):
+        raise ValueError("Ambiguous column mapping")
+    fields = {dest: row[key] for key, dest in mapping.items()} if mapping else row
+    values = {**defaults, **{k: v for k, v in fields.items() if v not in ("", None)}}
+    # A mapping is a projection, never authorization to relax source constraints.
+    permissions = []
+    for group in (defaults, row, fields):
+        for key, value in group.items():
+            if key.strip().casefold() == "rights":
+                if value not in ("internal", "redistributable"):
+                    raise ValueError("Invalid source rights")
+                permissions.append(value)
+    if permissions:
+        values["rights"] = (
+            "internal" if "internal" in permissions else "redistributable"
+        )
+    if "synthetic" in row:
+        original = Record.model_validate({**values, "synthetic": row["synthetic"]})
+        if (
+            "synthetic" in values
+            and Record.model_validate(values).synthetic != original.synthetic
+        ):
+            raise ValueError("Dataset flag conflict")
+        return original
+    return Record.model_validate(values)
+
+
 def sheet(data):
     with ZipFile(data) as archive:
         if sum(x.file_size for x in archive.infolist()) > 20_000_000:
@@ -46,7 +81,7 @@ def read(path, defaults, mapping):
         if ext == ".csv":
             rows = table(csv.reader(io.StringIO(text), strict=True))
         elif ext == ".json":
-            rows = json.loads(text)
+            rows = json.loads(text, object_pairs_hook=unique_object)
             if isinstance(rows, dict):
                 rows = [rows]
             if not isinstance(rows, list):
@@ -63,9 +98,4 @@ def read(path, defaults, mapping):
     for i, row in enumerate(rows, 1):
         if not isinstance(row, dict) or i > 50000:
             raise ValueError("Invalid row")
-        fields = {dest: row[key] for key, dest in mapping.items()} if mapping else row
-        if mapping and ("synthetic" in row and "synthetic" not in fields):
-            fields["synthetic"] = row["synthetic"]
-        yield Record.model_validate(
-            {**defaults, **{k: v for k, v in fields.items() if v not in ("", None)}}
-        )
+        yield mapped_record(row, defaults, mapping)

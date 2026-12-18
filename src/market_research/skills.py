@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import Field
 
+from .consistency import check_support
 from .models import Contract, Name, Record
 from .store import sql
 
@@ -232,6 +233,7 @@ def worklist(c, run, req, skill, plan, analysis=None):
             record = originals[note.evidence_id][0]
             if note.span not in record.text:
                 raise ValueError("Inexact span")
+            check_support(note.span, note.assessment, note.field, note.classification)
             checked.append(
                 {
                     **note.model_dump(),

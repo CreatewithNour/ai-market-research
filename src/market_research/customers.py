@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import Field
 
+from .consistency import check_support
 from .models import Contract, Name
 from .skills import VOC, worklist
 from .store import digest, normalize
@@ -215,6 +216,9 @@ def build_bank(c, run, req, path=None):
         for note in review.codes:
             if note.span not in record["text"]:
                 raise ValueError("Invalid source span")
+            check_support(note.span, note.theme, note.field, "interpretation")
+            if note.opportunity:
+                check_support(note.span, note.opportunity, note.field, "hypothesis")
             code_id = digest([voc_id, note.field, note.span, note.theme])
             if code_id in seen_codes:
                 raise ValueError("Duplicate code")

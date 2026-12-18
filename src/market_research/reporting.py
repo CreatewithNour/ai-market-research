@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from pydantic import Field, model_validator
 
+from .consistency import check_support
 from .customers import build_bank
 from .models import Contract, Name, Record
 from .skills import NAMES, Analysis, worklist
@@ -202,6 +203,7 @@ class Package(Contract):
                     or digest(f.model_dump()) != fid
                 ):
                     raise ValueError("Invalid finding")
+                check_support(f.span, f.assessment, f.field, f.classification)
                 linked.add(fid)
         if linked != self.findings.keys() or self.contradictions != conflicts(
             self.findings
