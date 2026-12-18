@@ -1,4 +1,6 @@
 # AI market research • offline core
+Start with the [multi-source garment bag demonstration and readiness review](READINESS.md).
+
 
 Use Python 3.12 and uv from this directory. No subscriptions, credentials or background services are needed.
 

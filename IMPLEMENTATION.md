@@ -1,16 +1,16 @@
 # Implementation manifest • 2026-12-16
 
-Status at first review. Update after each phase with commands, outcomes, remaining gaps and provider verification dates. [Architecture](PHASE-1.md) and [provider register](PROVIDERS.md) are proposals.
+Phase 7 offline review. Update after each phase with commands, outcomes, remaining gaps and provider verification dates. [Architecture](PHASE-1.md) and [provider register](PROVIDERS.md) are proposals.
 
 |Phase|Status|Work and exit check|
 |---|---|---|
-|1 Audit and architecture|Draft delivered, provider verification partial|Empty checkout and Git reads checked. Codex layout and seven provider interfaces checked in source. Pricing, terms, method attribution and downstream acceptance outstanding. Await approval.|
+|1 Audit and architecture|Draft delivered, provider verification partial|Empty checkout and Git reads checked. Codex layout and seven provider interfaces checked in source. Pricing, terms, method attribution and downstream acceptance outstanding.|
 |2 Core|Offline core implemented|Package, configuration, CLI, schemas, migrations, imports, normalization, evidence links, checkpoints, cache and budget ledger. Reimport a multilingual fixture without duplicate counts, resume interrupted runs and reject concurrent overspend.|
 |3 Providers|Offline replay verified, live work deferred|Implement common adapter interface and mocks. Verify each register row before real integration. Test pagination, missing credentials, unavailable sources, retries, rate limits, cache and unknown charges. Live checks require separate authorization.|
 |4 Research skills|Eight skill definitions and CLI checks implemented|Director and collection skills 02–08, method cards and discovery tests. Check ambiguous identities, wrong variants, unsupported URLs, competitor attribution, empty results and multilingual queries.|
 |5 Customer intelligence|Offline bank and analyst workflow implemented|Skills 09–10. Verify quote spans, translation separation, near duplicates, suspicious reviews, minority cases, segment hypotheses and stopping rules.|
 |6 Validation and reporting|Offline checks, reports and handoff implemented|Skills 11–12. Test contradictions, unsupported conclusions, corrections, schema failures, archive integrity, missing rights and traceability. Downstream import requires its actual schemas.|
-|7 QA and documentation|Pending|Run full unit, integration, orchestration, security and export suites. Demonstrate a convertible garment travel bag from request through planning, product and competitor matching, reviews, community analysis, VoC, insights, validation and package with costs and gaps. Isolate clearly labeled synthetic fixtures. Document install, provider setup, usage and limitations.|
+|7 QA and documentation|Offline acceptance passed|Run full unit, integration, orchestration, security and export suites. Demonstrate a convertible garment travel bag from request through planning, product and competitor matching, reviews, community analysis, VoC, insights, validation and package with costs and gaps. Isolate clearly labeled synthetic fixtures. Document install, provider setup, usage and limitations.|
 
 Every test case will record objective, input, expected behavior, pass criteria, failure condition and observed result. Include adversarial content, private URLs, credential leaks and data deletion.
 
@@ -45,3 +45,11 @@ Coding requires analyst judgment. Automatic skill discovery remains unverified. 
 Skills 11 and 12, validation and gap reports, flagged contradiction links, 45-section briefs, schema and local ZIP export implemented. Full suite passed 62 tests. Ruff checks passed. The fictional CLI demo imported three records, excluded one duplicate and produced a limited archive with one interpretation and one opportunity hypothesis. Archive verification succeeded on disk. No live APIs or external transfer.
 
 Review remains necessary for meaning, consent, sensitive data and omitted counterevidence. Automatic skill discovery and MarketingStrategiest compatibility remain unverified. Phase 7 still needs the complete multi-source demonstration and final security and documentation review.
+
+## Phase 7A and 7B execution
+
+Baseline 44a5b38 preserves the pre-audit implementation locally. Commit beac8b0 preserves restricted import permissions and adds conservative number, measurement and negation checks. End-to-end testing found that a rival complaint and its customer code appeared in general customer sections. Both now route to competitor intelligence. The reviewer must still verify semantic support and scope.
+
+A fresh virtual environment installed the locked dependencies from cache. All 76 tests passed, including 13 focused safeguards and the complete synthetic workflow. Ruff checks and formatting passed. The demonstration uses prewritten coding across twelve worklists. It generated a verified limited package with 24 findings, 11 shareable originals and one unresolved dispute. No provider requests or spending. See READINESS.md for security findings, instructions and remaining limits.
+
+Next proposed upgrade is evidence architecture. Live integrations, automatic AI skill execution, data deletion propagation and actual downstream compatibility remain open.

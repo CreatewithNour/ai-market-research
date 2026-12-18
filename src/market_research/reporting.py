@@ -270,6 +270,13 @@ def compile_report(c, run, req, analyses=(), coding=None, handoff=False):
             section, classification = 40, "contradiction"
         elif classification == "claim":
             section = 10
+        # Keep rival experiences out of the target product review section.
+        if (
+            17 <= section <= 37
+            and src.category == "review"
+            and src.relation in {"direct", "indirect", "alternative"}
+        ):
+            section = 12
         if section in (20, 24, 39):
             classification = "hypothesis"
         if section in range(5, 11) and src.relation != "exact":
