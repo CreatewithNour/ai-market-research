@@ -4,7 +4,9 @@ import os
 import sys
 from pathlib import Path
 
+from .contracts import TOPICS, Batch, Discovery, Response, Target
 from .customers import build_bank
+from .exchange import annotate, answer, brief, changes, notes, scope, template
 from .imports import read
 from .models import Request, Settings
 from .replay import readiness, replay
@@ -59,6 +61,32 @@ TERMS = {
 
 
 def plan(req):
+    if isinstance(req, Discovery):
+        queries = [
+            f"{req.subject} {word} {req.market}"
+            for word in dict.fromkeys(
+                TERMS.get(req.language.split("-")[0].lower(), []) + req.keywords
+            )
+        ]
+        return {
+            "subject": req.subject,
+            "kind": req.kind,
+            "queries": queries,
+            "language": req.language,
+            "local_terms_needed": not queries,
+            "collection": "authorized imports only",
+            "estimated_external_usd": 0,
+            "evidence_needed": [
+                "candidate",
+                "demand",
+                "pain or desire",
+                "competition",
+                "differences",
+                "cost inputs",
+                "advertising signals",
+                "scalability signals",
+            ],
+        }
     terms = TERMS.get(req.language.split("-")[0].lower(), [])
     n = {"quick": 3, "standard": 8, "deep": 12, "custom": 12}[req.profile]
     queries = (
@@ -80,8 +108,43 @@ def plan(req):
 
 
 def execute(args):
+    if args.command == "check-response":
+        response = Response.model_validate_json(args.file.read_bytes())
+        if args.request:
+            target = Target.model_validate_json(args.request.read_bytes())
+            if target.questions != [a.question for a in response.answers] or any(
+                getattr(target, k) != getattr(response, k)
+                for k in (
+                    "project_id",
+                    "subject_id",
+                    "product_id",
+                    "request_id",
+                    "market",
+                    "language",
+                    "synthetic",
+                )
+            ):
+                raise ValueError("Request mismatch")
+        if response.synthetic != args.synthetic:
+            raise ValueError("Synthetic package")
+        return {
+            "schema_version": response.schema_version,
+            "request_id": response.request_id,
+            "synthetic": response.synthetic,
+            "answers": len(response.answers),
+        }
     if args.command == "verify":
         return verify(args.archive)
+    if args.command == "topics":
+        return TOPICS
+    if args.command == "discover":
+        req = Discovery.model_validate_json(args.file.read_bytes())
+        engine = open_db(Path(".research"), req.synthetic)
+        return {
+            "run": start(engine, req),
+            "scope": scope(req).model_dump(),
+            "plan": plan(req),
+        }
     if args.command == "providers":
         return readiness()
     settings = Settings()
@@ -106,9 +169,37 @@ def execute(args):
     if args.command == "replay":
         return replay(engine, run, args.file, settings)
     with engine.connect() as c:
-        req = Request.model_validate_json(
+        raw = json.loads(
             sql(c, "SELECT request FROM runs WHERE id=?", run).scalar_one()
         )
+        req = (Discovery if "schema_version" in raw else Request).model_validate(raw)
+        if args.command == "questions":
+            return template(
+                req, args.domain, args.max_age_days, args.request_id
+            ).model_dump(mode="json")
+        if args.command == "scope":
+            return scope(req).model_dump()
+        if args.command == "observe":
+            c.rollback()
+            return annotate(
+                engine, run, req, Batch.model_validate_json(args.file.read_bytes())
+            )
+        if args.command == "observations":
+            return {k: v.model_dump(mode="json") for k, v in notes(c, run).items()}
+        if args.command == "changes":
+            return changes(c, run)
+        if args.command == "answer":
+            result = answer(
+                c, run, req, Target.model_validate_json(args.file.read_bytes())
+            )
+            return brief(result) if args.text else result.model_dump(mode="json")
+        if isinstance(req, Discovery) and args.command in {
+            "report",
+            "export",
+            "validate",
+            "customers",
+        }:
+            raise ValueError("Discovery uses targeted responses")
         if args.command in ("validate", "report", "export"):
             package = compile_report(
                 c, run, req, args.analysis, args.coding, args.command == "export"
@@ -199,6 +290,26 @@ def main():
     parser = argparse.ArgumentParser(description="Offline research workspace")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("providers")
+    commands.add_parser("topics")
+    check = commands.add_parser("check-response")
+    check.add_argument("file", type=Path)
+    check.add_argument("--request", type=Path)
+    check.add_argument("--synthetic", action="store_true")
+    questions = commands.add_parser("questions")
+    questions.add_argument("run")
+    questions.add_argument("domain", choices=[*TOPICS, "discovery"])
+    questions.add_argument("--request-id", required=True)
+    questions.add_argument("--max-age-days", required=True, type=int)
+    questions.add_argument("--synthetic", action="store_true")
+    commands.add_parser("discover").add_argument("file", type=Path)
+    for action in ("scope", "observe", "observations", "changes", "answer"):
+        sub = commands.add_parser(action)
+        sub.add_argument("run")
+        sub.add_argument("--synthetic", action="store_true")
+        if action == "answer":
+            sub.add_argument("--text", action="store_true")
+        if action in ("answer", "observe"):
+            sub.add_argument("file", type=Path)
     commands.add_parser("verify").add_argument("archive", type=Path)
     for action in ("validate", "report", "export"):
         sub = commands.add_parser(action)

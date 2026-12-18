@@ -146,7 +146,7 @@ def language_index(entries):
     ]
 
 
-def priorities(groups):
+def evidence_summary(groups):
     out = []
     for (field, theme), items in groups.items():
         ids = sorted({r.evidence_id for r, n, row in items})
@@ -168,14 +168,7 @@ def priorities(groups):
         out.append(
             {"field": field, "theme": theme, "evidence_ids": ids, "factors": factors}
         )
-    return sorted(
-        out,
-        key=lambda item: tuple(
-            v or 0 if k != "latest_publication" else v or ""
-            for k, v in item["factors"].items()
-        ),
-        reverse=True,
-    )
+    return sorted(out, key=lambda row: (row["field"], row["theme"]))
 
 
 def build_bank(c, run, req, path=None):
@@ -192,7 +185,7 @@ def build_bank(c, run, req, path=None):
         raise ValueError("Duplicate coding")
     bank = []
     interpretations = []
-    applications = []
+    followups = []
     strata = defaultdict(list)
     product_id = digest([req.project, req.product or str(req.url), req.variant])
     for entry in packet["evidence"]:
@@ -233,8 +226,11 @@ def build_bank(c, run, req, path=None):
                 }
             )
             if note.opportunity:
-                applications.append(
-                    {"interpretation_id": code_id, "hypothesis": note.opportunity}
+                followups.append(
+                    {
+                        "interpretation_id": code_id,
+                        "review": "Legacy opportunity withheld. Check for an unanswered research question.",
+                    }
                 )
     if reviews.keys() - {r["evidence_id"] for r in bank}:
         raise ValueError("Ineligible citation")
@@ -280,7 +276,7 @@ def build_bank(c, run, req, path=None):
                 "reviewed": len(reviewed),
                 "vocabulary": language_index(entries),
                 "libraries": dict(libraries),
-                "priorities": priorities(groups),
+                "themes": evidence_summary(groups),
                 "saturation": monitor,
             }
         )
@@ -292,7 +288,7 @@ def build_bank(c, run, req, path=None):
         "target_market": req.market,
         "bank": bank,
         "interpretations": interpretations,
-        "applications": applications,
+        "review_flags": followups,
         "strata": reports,
         "excluded": packet["excluded"],
         "duplicate_fraction": duplicates / total if total else None,

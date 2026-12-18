@@ -1,0 +1,717 @@
+{
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/Question"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "partial",
+            "blocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "comparisons": {
+          "items": {
+            "$ref": "#/$defs/Comparison"
+          },
+          "title": "Comparisons",
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "distinct_origins": {
+          "title": "Distinct Origins",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "question",
+        "status",
+        "observations",
+        "comparisons",
+        "gaps",
+        "distinct_origins"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "observation_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source",
+          "type": "string"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reference"
+        },
+        "collected_at": {
+          "format": "date-time",
+          "title": "Collected At",
+          "type": "string"
+        },
+        "published": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published"
+        },
+        "language": {
+          "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$",
+          "title": "Language",
+          "type": "string"
+        },
+        "relation": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Relation",
+          "type": "string"
+        },
+        "observed_market": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Observed Market",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Category",
+          "type": "string"
+        },
+        "rights": {
+          "const": "redistributable",
+          "title": "Rights",
+          "type": "string"
+        },
+        "observed_on": {
+          "format": "date",
+          "title": "Observed On",
+          "type": "string"
+        },
+        "verified_on": {
+          "format": "date",
+          "title": "Verified On",
+          "type": "string"
+        },
+        "age_days": {
+          "title": "Age Days",
+          "type": "integer"
+        },
+        "reliability": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reliability",
+          "type": "string"
+        },
+        "relevance": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Relevance",
+          "type": "string"
+        },
+        "confidence": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Confidence",
+          "type": "string"
+        },
+        "verification": {
+          "const": "checked",
+          "title": "Verification",
+          "type": "string"
+        },
+        "entity": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Entity",
+          "type": "string"
+        },
+        "attribute": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attribute"
+        },
+        "span": {
+          "title": "Span",
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Summary",
+          "type": "string"
+        },
+        "basis": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Basis",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currency"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Period"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Platform"
+        },
+        "supports": {
+          "items": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "title": "Supports",
+          "type": "array"
+        },
+        "conflicts": {
+          "items": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "title": "Conflicts",
+          "type": "array"
+        },
+        "replaces": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Replaces"
+        }
+      },
+      "required": [
+        "observation_id",
+        "evidence_id",
+        "source",
+        "reference",
+        "collected_at",
+        "published",
+        "language",
+        "relation",
+        "observed_market",
+        "category",
+        "rights",
+        "observed_on",
+        "verified_on",
+        "age_days",
+        "reliability",
+        "relevance",
+        "confidence",
+        "verification",
+        "entity",
+        "attribute",
+        "span",
+        "summary",
+        "basis",
+        "value",
+        "unit",
+        "currency",
+        "period",
+        "platform",
+        "supports",
+        "conflicts",
+        "replaces"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "entity": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Entity",
+          "type": "string"
+        },
+        "unit": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Unit",
+          "type": "string"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Currency"
+        },
+        "platform": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Platform"
+        },
+        "period": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Period"
+        },
+        "basis": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Basis",
+          "type": "string"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Maximum"
+        },
+        "observation_ids": {
+          "items": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "title": "Observation Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entity",
+        "unit",
+        "currency",
+        "platform",
+        "period",
+        "basis",
+        "minimum",
+        "maximum",
+        "observation_ids"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "Question": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "enum": [
+            "product",
+            "market",
+            "competitor",
+            "commercial",
+            "seo",
+            "social",
+            "advertising",
+            "customer"
+          ],
+          "title": "Domain",
+          "type": "string"
+        },
+        "topic": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Topic",
+          "type": "string"
+        },
+        "question_id": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Question Id",
+          "type": "string"
+        },
+        "attribute": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribute"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "enum": [
+                "exact",
+                "close",
+                "direct",
+                "indirect",
+                "similar",
+                "alternative",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relation"
+        },
+        "entity": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity"
+        },
+        "min_origins": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Min Origins",
+          "type": "integer"
+        },
+        "max_age_days": {
+          "maximum": 36500,
+          "minimum": 0,
+          "title": "Max Age Days",
+          "type": "integer"
+        },
+        "sources": {
+          "items": {
+            "maxLength": 250,
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "domain",
+        "topic",
+        "question_id",
+        "max_age_days"
+      ],
+      "title": "Question",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "subject_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Subject Id",
+      "type": "string"
+    },
+    "product_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Product Id"
+    },
+    "market": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Market",
+      "type": "string"
+    },
+    "language": {
+      "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$",
+      "title": "Language",
+      "type": "string"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "targeted-response.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "request_id": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "research_version": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Research Version",
+      "type": "string"
+    },
+    "source_index": {
+      "patternProperties": {
+        "^[a-f0-9]{64}$": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "title": "Source Index",
+      "type": "object"
+    },
+    "parent_version": {
+      "anyOf": [
+        {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Parent Version"
+    },
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "answers": {
+      "items": {
+        "$ref": "#/$defs/Answer"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Answers",
+      "type": "array"
+    },
+    "refresh_questions": {
+      "items": {
+        "maxLength": 250,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Refresh Questions",
+      "type": "array"
+    },
+    "external_requests": {
+      "const": 0,
+      "default": 0,
+      "title": "External Requests",
+      "type": "integer"
+    },
+    "spent_micro_usd": {
+      "const": 0,
+      "default": 0,
+      "title": "Spent Micro Usd",
+      "type": "integer"
+    },
+    "usage": {
+      "const": "Research only. No testimonial permission.",
+      "default": "Research only. No testimonial permission.",
+      "title": "Usage",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "subject_id",
+    "product_id",
+    "market",
+    "language",
+    "synthetic",
+    "schema_version",
+    "request_id",
+    "research_version",
+    "source_index",
+    "parent_version",
+    "as_of",
+    "answers",
+    "refresh_questions"
+  ],
+  "title": "Response",
+  "type": "object"
+}

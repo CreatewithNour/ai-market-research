@@ -53,6 +53,11 @@ def open_db(root, synthetic):
             sql(c, "INSERT INTO alembic_version VALUES ('0001')")
         elif rev != "0001":
             raise ValueError("Unknown schema")
+        sql(
+            c,
+            """CREATE TABLE IF NOT EXISTS research_notes(
+        run TEXT REFERENCES runs, id TEXT, body TEXT NOT NULL, PRIMARY KEY(run,id))""",
+        )
     return engine
 
 
@@ -68,6 +73,17 @@ def start(engine, request, parent=None):
             time.time(),
         )
         if parent:
+            original = sql(
+                c, "SELECT request FROM runs WHERE id=?", parent
+            ).scalar_one()
+            if json.loads(original) != request.model_dump(mode="json"):
+                raise ValueError("Update scope changed")
+            sql(
+                c,
+                "INSERT INTO research_notes SELECT ?,id,body FROM research_notes WHERE run=?",
+                run,
+                parent,
+            )
             sql(
                 c,
                 "INSERT INTO observations SELECT ?,evidence,related,kind FROM observations WHERE run=?",

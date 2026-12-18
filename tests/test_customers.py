@@ -73,7 +73,7 @@ def test_language_and_eligibility(bank):
     assert spanish["relation"] == "direct"
     words = {v["term"] for v in spanish["vocabulary"]}
     assert "prefiero" in words and "prefer" not in words
-    assert result["interpretations"] == result["applications"] == []
+    assert result["interpretations"] == result["review_flags"] == []
 
 
 def test_layer_links(bank):
@@ -82,7 +82,7 @@ def test_layer_links(bank):
     result = bank([note])
     assert result["bank"] == raw["bank"]
     assert (
-        result["applications"][0]["interpretation_id"]
+        result["review_flags"][0]["interpretation_id"]
         == result["interpretations"][0]["id"]
     )
     assert result["interpretations"][0]["voc_id"] == raw["bank"][0]["voc_id"]
@@ -147,11 +147,16 @@ def test_returning_origin_with_new_pain():
     assert ("pain", "different problem") in result["batches"][-1]["new_themes"]
 
 
-def test_priority_order(bank):
+def test_neutral_order(bank):
     note = review(1) | {"evidence_id": bank()["bank"][0]["evidence_id"]}
     note["codes"].append(
         note["codes"][0] | {"field": "objection", "purchase_link": True}
     )
     reports = bank([note])["strata"]
     exact = next(s for s in reports if s["relation"] == "exact")
-    assert [p["field"] for p in exact["priorities"]] == ["objection", "pain"]
+    assert [p["field"] for p in exact["themes"]] == ["objection", "pain"]
+
+    assert "priorities" not in exact
+    note["codes"][0].update(purchase_link=True, intense=True, consequence=True)
+    again = next(s for s in bank([note])["strata"] if s["relation"] == "exact")
+    assert [t["field"] for t in again["themes"]] == ["objection", "pain"]

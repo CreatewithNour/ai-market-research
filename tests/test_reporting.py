@@ -143,3 +143,22 @@ def test_contract(sample):
     data["evidence"].clear()
     with pytest.raises(ValueError):
         Package.model_validate(data)
+
+
+@pytest.mark.parametrize(
+    "field",
+    [
+        "opportunity",
+        "creative style",
+        "persona",
+        "marketing-angle",
+        "awareness",
+        "sophistication",
+    ],
+)
+def test_no_strategic_handoff(sample, field):
+    make, notes = sample
+    notes[0].update(field=field, assessment="STRATEGIC_CANARY")
+    package = make(True)
+    assert "STRATEGIC_CANARY" not in package.model_dump_json()
+    assert any("withheld" in gap for gap in package.gaps)

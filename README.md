@@ -1,4 +1,7 @@
 # AI market research • offline core
+
+For the current offline upgrade see [targeted requests and change tracking](EXCHANGE.md), [domain research methods](FIELDWORK.md) and [ownership audit](OWNERSHIP-AUDIT.md). Run `python examples/exchange/demo.py` to simulate a problem-first request and a single-question refresh.
+
 Start with the [multi-source garment bag demonstration and readiness review](READINESS.md).
 
 
@@ -83,7 +86,7 @@ The available names are research-director, product-intelligence, competitor-inte
 
 ## Phase 5 • customer intelligence
 
-See [the customer workflow](CUSTOMERS.md) for the private Voice of Customer bank, analyst coding, Jobs-to-be-Done, priority factors and saturation checks. The two additional skill names are voice-of-customer and consumer-insight.
+See [the customer workflow](CUSTOMERS.md) for the private Voice of Customer bank, analyst coding, Jobs-to-be-Done, descriptive factors and saturation checks. The two additional skill names are voice-of-customer and consumer-insight.
 
 ## Phase 6 • validation and reporting
 

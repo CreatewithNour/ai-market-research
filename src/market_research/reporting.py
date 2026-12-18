@@ -265,6 +265,33 @@ def compile_report(c, run, req, analyses=(), coding=None, handoff=False):
             return
         src = evidence[eid]
         field = field.strip().casefold()
+        if re.sub(r"[ -]+", "_", field) in {
+            "segment",
+            "persona",
+            "customer_persona",
+            "creative_style_recommendation",
+            "customer_segment",
+            "target_audience",
+            "market_sophistication",
+            "awareness_level",
+            "marketing_angle",
+            "value_proposition",
+            "ad_copy",
+            "product_selection",
+            "offer_strategy",
+            "opportunity",
+            "awareness",
+            "sophistication",
+            "mass_desire_hypothesis",
+            "creative_style",
+            "targeting",
+            "strategy",
+            "positioning_strategy",
+            "benefit_priority",
+            "profitability_verdict",
+        }:
+            gaps.append("Strategic annotation withheld for scope review.")
+            return
         section = INDEX.get(field, DEFAULT.get(src.category, 34))
         if classification == "contradiction" or field == "contradiction":
             section, classification = 40, "contradiction"
@@ -320,20 +347,11 @@ def compile_report(c, run, req, analyses=(), coding=None, handoff=False):
                 )
             )
     bank = build_bank(c, run, req, coding)
-    opportunities = {
-        x["interpretation_id"]: x["hypothesis"] for x in bank["applications"]
-    }
+    if bank["review_flags"]:
+        gaps.append("Legacy opportunity annotations withheld for scope review.")
     for code in bank["interpretations"]:
         args = code["confidence"], code["rationale"], code["span"]
         add(code["evidence_id"], code["field"], code["theme"], "interpretation", *args)
-        if code["id"] in opportunities:
-            add(
-                code["evidence_id"],
-                "opportunity",
-                opportunities[code["id"]],
-                "hypothesis",
-                *args,
-            )
     counts = Counter(e.category for e in evidence.values())
     if excluded:
         limitations.append(f"Excluded records by reason {dict(excluded)}.")
@@ -370,7 +388,11 @@ def compile_report(c, run, req, analyses=(), coding=None, handoff=False):
     by_section = {
         i: [k for k, f in findings.items() if f.section == i] for i in range(1, 46)
     }
-    missing = [TITLES[i - 1] for i in range(5, 40) if i != 17 and not by_section[i]]
+    missing = [
+        TITLES[i - 1]
+        for i in range(5, 40)
+        if i not in (17, 20, 24, 39) and not by_section[i]
+    ]
     gaps.extend("No supported entry for " + title for title in missing)
     status = (
         "blocked"
@@ -385,6 +407,9 @@ def compile_report(c, run, req, analyses=(), coding=None, handoff=False):
         3: "Authorized offline records, duplicate screening and exact-span citation checks. Interpretation requires review.",
         4: f"Requested product {req.product or 'unresolved'} (identity unverified).",
         17: f"{sum(r['evidence_id'] in evidence for r in bank['bank'])} eligible customer records.",
+        20: "Reserved for Repo 2. See observed situations and buying criteria.",
+        24: "No population-level desire classification is assigned.",
+        39: "Reserved for Repo 2. See unanswered research questions in section 43.",
         40: f"{len(disputes)} flagged contradictions. Absence of flags does not establish agreement.",
         41: f"{len({e.source for e in evidence.values()})} distinct source labels. Independence unverified.",
         42: " ".join(limitations),
@@ -550,11 +575,7 @@ def export(package, path):
     if package.audience != "handoff":
         raise ValueError("Private package")
     content = files(package)
-    if re.search(
-        rb"(?i)([\w.+-]+@[\w.-]+\.[a-z]{2,}|bearer\s+\S+|(?:api[_-]?key|token|password)\s*[:=]|https?://[^/\s]+@|\b(?:sk|tvly|fc)-[\w-]{10,})",
-        content["research-package.v1.json"],
-    ):
-        raise ValueError("Potential private information")
+    check_private(content["research-package.v1.json"])
     buf = BytesIO()
     with ZipFile(buf, "w", compression=ZIP_DEFLATED) as archive:
         for name, value in content.items():
@@ -564,3 +585,11 @@ def export(package, path):
     with path.open("xb") as out:
         out.write(buf.getvalue())
     return result
+
+
+def check_private(payload):
+    if re.search(
+        rb"(?i)([\w.+-]+@[\w.-]+\.[a-z]{2,}|bearer\s+\S+|(?:api[_-]?key|token|password)\s*[:=]|https?://[^/\s]+@|\b(?:sk|tvly|fc)-[\w-]{10,})",
+        payload,
+    ):
+        raise ValueError("Potential private information")

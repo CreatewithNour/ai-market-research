@@ -3,8 +3,8 @@
 Apply when the stated inputs are available. When context is missing, limit conclusions to observable material. Use the shared protocol for rights, confidence and source checks.
 
 1. Separate direct, indirect, substitute, workaround and no-action options by customer job. Identify brand, domain, SKU, market, variant and capture date. Keep review accounts distinct from seller terms.
-2. Compare positioning, intended segment, features, trust signals, guarantees, returns, bonuses, bundles and advertising. Compute delivered unit price as (eligible discounted subtotal + required shipping + known mandatory charges) / comparable units. Show components and date. Require like currencies or a sourced dated rate.
-3. Compare customer complaints with promises and identify hypotheses about underserved needs. Preserve gaps in price or availability. Never infer revenue, sales or profitability.
+2. Compare positioning, explicitly stated audience, features, trust signals, guarantees, returns, bonuses, bundles and advertising. Compute delivered unit price as (eligible discounted subtotal + required shipping + known mandatory charges) / comparable units. Show components and date. Require like currencies or a sourced dated rate.
+3. Compare customer complaints with promises and document unmet needs reported by customers. Preserve gaps in price or availability. Never infer revenue, sales or profitability.
 
 ## Report sections
 
@@ -15,7 +15,7 @@ Apply when the stated inputs are available. When context is missing, limit concl
 - Competitive Positioning Map
 - Alternative Solution Matrix
 - Market Gap Register
-- Differentiation Opportunity Register
+- Observed Differences and Gaps
 
 ## Illustrative acceptance case
 

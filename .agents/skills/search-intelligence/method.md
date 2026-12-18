@@ -13,7 +13,7 @@ Apply when the stated inputs are available. When context is missing, limit concl
 - Search Intent Matrix
 - Customer Question Library
 - Demand Signal Report
-- Seasonal Opportunity Analysis
+- Observed Seasonal Patterns
 
 ## Illustrative acceptance case
 

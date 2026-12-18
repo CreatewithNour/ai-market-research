@@ -53,3 +53,19 @@ Baseline 44a5b38 preserves the pre-audit implementation locally. Commit beac8b0 
 A fresh virtual environment installed the locked dependencies from cache. All 76 tests passed, including 13 focused safeguards and the complete synthetic workflow. Ruff checks and formatting passed. The demonstration uses prewritten coding across twelve worklists. It generated a verified limited package with 24 findings, 11 shareable originals and one unresolved dispute. No provider requests or spending. See READINESS.md for security findings, instructions and remaining limits.
 
 Next proposed upgrade is evidence architecture. Live integrations, automatic AI skill execution, data deletion propagation and actual downstream compatibility remain open.
+
+## Offline upgrade • phases 8–15
+
+|Phase|Delivered|Remaining limits|
+|---|---|---|
+|8A|Neutral theme ordering, strategic field withholding, revised existing skill guides and ownership audit|Free text requires independent human review. Legacy section titles remain for v1 readers.|
+|8B–C|Separate evidence-linked observations with review, provenance, cross-links, freshness, scoped replacements and inherited IDs|Reviewer attestation is not authentication. Two earlier v1 archives verified.|
+|9|Offline JSON request and response, question templates, scope checks, source and age filters, partial results, incremental changes and text summary|No actual Repo 2 integration test or automatic messaging. Existing provider cache remains run-scoped.|
+|10|Problem, niche, market and opportunity intake with stable subject identity, query generation and candidate evidence|Requires authorized sources and analyst extraction.|
+|11|Commercial fields, dated prices, currencies, cost basis and like-unit ranges|Comparability, fees, jurisdiction and supplier terms require review.|
+|12|SEO, social, advertising and competitor observation topics and measurement checks|No live collection, media analysis or trend inference.|
+|13|Extended descriptive customer topics and research field guide|Book attribution and autonomous coding unverified.|
+|14|Deferred by design|No paid or live calls.|
+|15|Offline acceptance passed from fresh locked install, 102 pytest cases, Ruff checks, two legacy archives, CLI replay and synthetic exchange|Live provider testing and receiver acceptance remain open.|
+
+The synthetic problem-first example covered nine questions across eight domains. Only one stale measurement was refreshed. The eight other answers were unchanged. Repeating an identical observation through the CLI added zero records. The exchange performs no outgoing requests. See EXCHANGE.md for usage, compatibility and security constraints.

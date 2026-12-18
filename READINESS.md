@@ -39,3 +39,7 @@ This is a deterministic integration test. The interpretations are supplied fixtu
 |Validation exits 2|No eligible findings were supplied. Provide the original analyst inputs and ensure the scope matches.|
 |Export blocked|Check restricted counterevidence, privacy flags and destination filename. Preserve restrictions. Review excluded records before any release.|
 |Provider configured but inactive|Credential presence is informational. Live adapters remain deferred.|
+
+## Offline upgrade check
+
+See [targeted requests](EXCHANGE.md) and [the implementation manifest](IMPLEMENTATION.md). Treat raw observations and local databases as private. Share only reviewed responses. Scope, date, permission and consistency checks cannot establish lawful use, stop all sensitive text, or guarantee that sources are independent. If authorization changes, stop distribution and re-audit prior responses and inherited evidence. No automatic revocation, provider refresh or cross-repository transport is enabled.

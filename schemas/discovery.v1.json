@@ -1,0 +1,106 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "discovery.v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Project",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "niche",
+        "market",
+        "problem",
+        "opportunity"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "subject": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Subject",
+      "type": "string"
+    },
+    "market": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Market",
+      "type": "string"
+    },
+    "language": {
+      "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$",
+      "title": "Language",
+      "type": "string"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "keywords": {
+      "items": {
+        "maxLength": 250,
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Keywords",
+      "type": "array"
+    },
+    "max_records": {
+      "default": 3000,
+      "maximum": 50000,
+      "minimum": 1,
+      "title": "Max Records",
+      "type": "integer"
+    },
+    "profile": {
+      "const": "custom",
+      "default": "custom",
+      "title": "Profile",
+      "type": "string"
+    },
+    "context": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Context",
+      "type": "object"
+    },
+    "product": {
+      "default": null,
+      "title": "Product",
+      "type": "null"
+    },
+    "variant": {
+      "default": null,
+      "title": "Variant",
+      "type": "null"
+    },
+    "url": {
+      "default": null,
+      "title": "Url",
+      "type": "null"
+    }
+  },
+  "required": [
+    "schema_version",
+    "project",
+    "kind",
+    "subject",
+    "market",
+    "language",
+    "synthetic"
+  ],
+  "title": "Discovery",
+  "type": "object"
+}
