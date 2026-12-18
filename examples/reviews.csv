@@ -1,0 +1,4 @@
+text,source,locator,language,synthetic,relation,category
+"Fictional example A — the handle feels short.",fixture,row-1,en,true,exact,review
+"Fictional example A — the handle feels short.",fixture,row-2,en,true,exact,review
+"Ejemplo ficticio B — prefiero otra talla.",fixture,row-3,es,true,direct,review

@@ -1,0 +1,21 @@
+[project]
+name = "market-research"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "sqlalchemy>=2,<3",
+    "alembic>=1.14",
+    "openpyxl>=3.1",
+    "defusedxml>=0.7",
+    "beautifulsoup4>=4.12",
+    "pydantic-settings>=2.7",
+    "python-dotenv>=1",
+]
+[project.scripts]
+research = "market_research.cli:main"
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[dependency-groups]
+dev = ["pytest>=8","ruff"]

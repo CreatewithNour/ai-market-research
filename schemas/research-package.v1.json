@@ -1,0 +1,342 @@
+{
+  "$defs": {
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "field": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Field",
+          "type": "string"
+        },
+        "assessment": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Assessment",
+          "type": "string"
+        },
+        "classification": {
+          "enum": [
+            "claim",
+            "experience",
+            "observation",
+            "interpretation",
+            "hypothesis",
+            "contradiction"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "span": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Span",
+          "type": "string"
+        },
+        "section": {
+          "maximum": 45,
+          "minimum": 1,
+          "title": "Section",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "field",
+        "assessment",
+        "classification",
+        "confidence",
+        "rationale",
+        "span",
+        "section"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "finding_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Finding Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "summary",
+        "finding_ids"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Category",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source",
+          "type": "string"
+        },
+        "relation": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Relation",
+          "type": "string"
+        },
+        "language": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Language",
+          "type": "string"
+        },
+        "published": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Published"
+        },
+        "rights": {
+          "enum": [
+            "internal",
+            "redistributable"
+          ],
+          "title": "Rights",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "source",
+        "relation",
+        "language",
+        "published",
+        "rights"
+      ],
+      "title": "Source",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "package_id": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Package Id",
+      "type": "string"
+    },
+    "project_id": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "product_id": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Product Id",
+      "type": "string"
+    },
+    "research_version": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Research Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "target_market": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Target Market",
+      "type": "string"
+    },
+    "target_language": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Target Language",
+      "type": "string"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "audience": {
+      "enum": [
+        "private",
+        "handoff"
+      ],
+      "title": "Audience",
+      "type": "string"
+    },
+    "quality_status": {
+      "enum": [
+        "blocked",
+        "limited",
+        "needs_review"
+      ],
+      "title": "Quality Status",
+      "type": "string"
+    },
+    "usage_restrictions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Usage Restrictions",
+      "type": "array"
+    },
+    "evidence": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Evidence",
+      "type": "object"
+    },
+    "findings": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "object"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/Section"
+      },
+      "maxItems": 45,
+      "minItems": 45,
+      "title": "Sections",
+      "type": "array"
+    },
+    "coverage": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Coverage",
+      "type": "object"
+    },
+    "costs": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Costs",
+      "type": "object"
+    },
+    "gaps": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Gaps",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "contradictions": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Contradictions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "package_id",
+    "project_id",
+    "product_id",
+    "research_version",
+    "generated_at",
+    "target_market",
+    "target_language",
+    "synthetic",
+    "audience",
+    "quality_status",
+    "usage_restrictions",
+    "evidence",
+    "findings",
+    "sections",
+    "coverage",
+    "costs",
+    "gaps",
+    "limitations",
+    "contradictions"
+  ],
+  "title": "Package",
+  "type": "object"
+}

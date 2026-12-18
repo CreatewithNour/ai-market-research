@@ -1,0 +1,227 @@
+{
+  "$defs": {
+    "Code": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "situation",
+            "segment",
+            "problem",
+            "pain",
+            "frustration",
+            "desire",
+            "fear",
+            "objection",
+            "emotion",
+            "motivation",
+            "trigger",
+            "alternative",
+            "failed_solution",
+            "transformation",
+            "current_emotion",
+            "desired_emotion",
+            "desired_situation",
+            "expected_contribution",
+            "proof_needed",
+            "mass_desire_hypothesis",
+            "awareness",
+            "criterion",
+            "functional_job",
+            "emotional_job",
+            "social_job",
+            "push",
+            "pull",
+            "anxiety",
+            "habit",
+            "barrier",
+            "contradiction",
+            "minority_risk",
+            "question",
+            "recommendation"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "span": {
+          "maxLength": 500,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Span",
+          "type": "string"
+        },
+        "theme": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Theme",
+          "type": "string"
+        },
+        "confidence": {
+          "default": "low",
+          "enum": [
+            "low",
+            "medium"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "opportunity": {
+          "anyOf": [
+            {
+              "maxLength": 250,
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opportunity"
+        },
+        "intense": {
+          "default": false,
+          "title": "Intense",
+          "type": "boolean"
+        },
+        "consequence": {
+          "default": false,
+          "title": "Consequence",
+          "type": "boolean"
+        },
+        "purchase_link": {
+          "default": false,
+          "title": "Purchase Link",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "field",
+        "span",
+        "theme",
+        "rationale"
+      ],
+      "title": "Code",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "origin": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Origin",
+          "type": "string"
+        },
+        "source_family": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Family",
+          "type": "string"
+        },
+        "market_match": {
+          "title": "Market Match",
+          "type": "boolean"
+        },
+        "quality": {
+          "enum": [
+            "limited",
+            "supported"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "justification": {
+          "maxLength": 250,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Justification",
+          "type": "string"
+        },
+        "codes": {
+          "items": {
+            "$ref": "#/$defs/Code"
+          },
+          "minItems": 1,
+          "title": "Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "origin",
+        "source_family",
+        "market_match",
+        "quality",
+        "justification",
+        "codes"
+      ],
+      "title": "Review",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "run": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Run",
+      "type": "string"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "reviews": {
+      "items": {
+        "$ref": "#/$defs/Review"
+      },
+      "title": "Reviews",
+      "type": "array"
+    },
+    "batch_size": {
+      "default": 25,
+      "minimum": 2,
+      "title": "Batch Size",
+      "type": "integer"
+    },
+    "stable_batches": {
+      "default": 3,
+      "minimum": 2,
+      "title": "Stable Batches",
+      "type": "integer"
+    },
+    "max_new": {
+      "default": 1,
+      "minimum": 0,
+      "title": "Max New",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "run",
+    "synthetic",
+    "reviews"
+  ],
+  "title": "Coding",
+  "type": "object"
+}

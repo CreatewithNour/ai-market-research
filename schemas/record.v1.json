@@ -1,0 +1,111 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "text": {
+      "maxLength": 100000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Text",
+      "type": "string"
+    },
+    "source": {
+      "maxLength": 250,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Source",
+      "type": "string"
+    },
+    "locator": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Locator",
+      "type": "string"
+    },
+    "language": {
+      "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$",
+      "title": "Language",
+      "type": "string"
+    },
+    "synthetic": {
+      "title": "Synthetic",
+      "type": "boolean"
+    },
+    "relation": {
+      "default": "unknown",
+      "enum": [
+        "exact",
+        "close",
+        "direct",
+        "indirect",
+        "similar",
+        "alternative",
+        "unknown"
+      ],
+      "title": "Relation",
+      "type": "string"
+    },
+    "category": {
+      "default": "other",
+      "enum": [
+        "review",
+        "community",
+        "social",
+        "support",
+        "survey",
+        "interview",
+        "product",
+        "competitor",
+        "ad",
+        "web",
+        "search",
+        "other"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "published": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Published"
+    },
+    "translation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Translation"
+    },
+    "rights": {
+      "default": "internal",
+      "enum": [
+        "internal",
+        "redistributable"
+      ],
+      "title": "Rights",
+      "type": "string"
+    }
+  },
+  "required": [
+    "text",
+    "source",
+    "locator",
+    "language",
+    "synthetic"
+  ],
+  "title": "Record",
+  "type": "object"
+}

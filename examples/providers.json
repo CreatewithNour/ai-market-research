@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "tasks": [
+    {
+      "purpose": "discovery",
+      "query": "garment travel bag alternatives",
+      "sources": [
+        {"provider":"tavily","pages":[{"response":{"results":[
+          {"url":"https://example.invalid/list","content":"Synthetic discovery snippet for travel bags."}
+        ]}}]}
+      ]
+    },
+    {
+      "purpose": "page",
+      "query": "https://example.invalid/bag",
+      "sources": [
+        {"provider":"firecrawl","pages":[{"response":{"success":true,"data":{
+          "metadata":{"sourceURL":"https://example.invalid/bag"},
+          "markdown":"Synthetic product description for a garment bag."
+        }}}]}
+      ]
+    },
+    {
+      "purpose": "reviews",
+      "query": "synthetic bag reviews",
+      "sources": [
+        {"provider":"rainforest","pages":[{"status":"rate_limited"}]},
+        {"provider":"apify","pages":[
+          {"response":{"items":[{"url":"https://example.invalid/a","text":"Fictional review A about packing."}]}},
+          {"response":{"items":[{"url":"https://example.invalid/b","text":"Ejemplo ficticio B sobre el cierre.","language":"es"}]}}
+        ]}
+      ]
+    }
+  ]
+}

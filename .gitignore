@@ -1,0 +1,10 @@
+.venv/
+.env*
+!.env.example
+.research/
+*.db*
+*.sqlite*
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+private/

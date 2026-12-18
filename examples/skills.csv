@@ -1,0 +1,8 @@
+text,source,locator,language,synthetic,relation,category
+"Fictional model A lists a width of 52 cm.",fixture,product-A,en,true,exact,product
+"Fictional bundle USD 40 plus shipping.",fixture,competitor-B,en,true,direct,competitor
+"Fictional 4 stars but the zipper jammed.",fixture,review-B,en,true,direct,review
+"Fictional discussion — I tried rolling a suit instead. Any advice?",fixture,thread-C,en,true,unknown,community
+"Fictional comment — Can you show the zipper?",fixture,post-D,en,true,unknown,social
+"Fictional offer — free shipping. Shop now.",fixture,ad-E,en,true,direct,ad
+"Fictional query — how to prevent wrinkles",fixture,query-F,en,true,unknown,search
