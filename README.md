@@ -1,5 +1,7 @@
 # AI market research • offline core
 
+Run `research brands` for the reference list and follow the [Creative Researcher guide](CREATIVES.md) to search authorized ads and organic posts.
+
 For the current offline upgrade see [targeted requests and change tracking](EXCHANGE.md), [domain research methods](FIELDWORK.md) and [ownership audit](OWNERSHIP-AUDIT.md). Run `python examples/exchange/demo.py` to simulate a problem-first request and a single-question refresh.
 
 Start with the [multi-source garment bag demonstration and readiness review](READINESS.md).

@@ -58,7 +58,19 @@ TOPICS = {
     "advertising": "advertiser headline hook message call_to_action demonstration offer format visual_observation duration engagement performance proof_language",
     "customer": "quote belief expectation willingness_to_pay recommendation rejection satisfaction dissatisfaction pain desire objection motivation trigger failed_solution failure_reason behavior circumstance familiarity alternative functional_need emotional_need social_need reported_change purchase_criterion frustration fear emotion question",
 }
+CREATIVE_TOPICS = (
+    "concept visual_hook verbal_hook text_hook story_structure attention_cue "
+    "curiosity_cue connection_cue emotional_cue pacing editing retention_device "
+    "product_integration stated_pain stated_desire stated_objection performance_signal"
+)
+TOPICS["advertising"] += (
+    " " + CREATIVE_TOPICS + " first_party_spend first_party_purchases"
+)
+TOPICS["social"] += " " + CREATIVE_TOPICS + " proof_language offer call_to_action"
+
 METRICS = {
+    "first_party_spend",
+    "first_party_purchases",
     "search_volume",
     "rank",
     "views",
@@ -146,6 +158,14 @@ class Observation(Topic):
             and not self.currency
         ):
             raise ValueError("Missing currency")
+        if self.topic == "first_party_spend" and (
+            not self.currency or self.unit != "spend"
+        ):
+            raise ValueError("Expected spend and currency")
+        if self.topic == "first_party_purchases" and (
+            self.currency or self.unit != "purchases" or self.value % 1
+        ):
+            raise ValueError("Expected whole purchases")
         if self.value is not None:
             if not self.unit or not self.observed_on:
                 raise ValueError("Undated measurement")

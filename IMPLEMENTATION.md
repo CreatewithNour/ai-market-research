@@ -69,3 +69,7 @@ Next proposed upgrade is evidence architecture. Live integrations, automatic AI 
 |15|Offline acceptance passed from fresh locked install, 102 pytest cases, Ruff checks, two legacy archives, CLI replay and synthetic exchange|Live provider testing and receiver acceptance remain open.|
 
 The synthetic problem-first example covered nine questions across eight domains. Only one stale measurement was refreshed. The eight other answers were unchanged. Repeating an identical observation through the CLI added zero records. The exchange performs no outgoing requests. See EXCHANGE.md for usage, compatibility and security constraints.
+
+## Creative Researcher
+
+Advertising Intelligence now includes a [private creative index](CREATIVES.md) over existing observations. Check with `research brands`, `research creatives --help` and `pytest -q`. All 104 tests passed. No provider or brand performance was verified live. Repo 2 integration uses the current targeted response format and still requires downstream acceptance.

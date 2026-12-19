@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 from .contracts import TOPICS, Batch, Discovery, Response, Target
+from .creatives import BRANDS, TIERS, library
 from .customers import build_bank
 from .exchange import annotate, answer, brief, changes, notes, scope, template
 from .imports import read
@@ -135,6 +136,8 @@ def execute(args):
         }
     if args.command == "verify":
         return verify(args.archive)
+    if args.command == "brands":
+        return BRANDS
     if args.command == "topics":
         return TOPICS
     if args.command == "discover":
@@ -173,6 +176,8 @@ def execute(args):
             sql(c, "SELECT request FROM runs WHERE id=?", run).scalar_one()
         )
         req = (Discovery if "schema_version" in raw else Request).model_validate(raw)
+        if args.command == "creatives":
+            return library(c, run, req, args)
         if args.command == "questions":
             return template(
                 req, args.domain, args.max_age_days, args.request_id
@@ -291,6 +296,21 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("providers")
     commands.add_parser("topics")
+    commands.add_parser("brands", help="List creative research leads")
+    creatives = commands.add_parser(
+        "creatives", help="Search private creative observations"
+    )
+    creatives.add_argument("run")
+    creatives.add_argument("--synthetic", action="store_true")
+    creatives.add_argument("--max-age-days", type=int, required=True)
+    for field in ("brand", "hook", "format", "story"):
+        creatives.add_argument("--" + field)
+    creatives.add_argument("--tier", choices=TIERS)
+    creatives.add_argument(
+        "--benchmark",
+        nargs=4,
+        metavar=("CURRENCY", "MAX_CPA", "MIN_SPEND", "MIN_PURCHASES"),
+    )
     check = commands.add_parser("check-response")
     check.add_argument("file", type=Path)
     check.add_argument("--request", type=Path)

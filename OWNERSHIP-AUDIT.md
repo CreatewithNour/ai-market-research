@@ -46,3 +46,7 @@ Before implementation agree with Repo 2 on these requirements.
 4. Test partial answers, unavailable providers, cost caps, restricted counterevidence, synthetic rejection in production and idempotent downstream import against the real Repo 2 contract before claiming compatibility. No Repo 3 changes.
 
 This audit used code inspection, current tests as implementation references and two existing synthetic archives. It did not rerun the test suite or execute live providers. No repository was modified.
+
+## Creative Researcher scope review
+
+Advertising Intelligence already covers ad hooks, formats and proof. Social Media Research covers organic sources. A separate concept generation skill would duplicate Repo 2. Treating public ad duration or the owner's brand assessment as verified profit would exceed the available evidence. Extend these worklists with a private observation index. Keep competitive patterns descriptive and any first-party result tied to a supplied measurement threshold. Leave creative adaptation, funnel and awareness assignments to Repo 2 and the style library to Repo 3.
